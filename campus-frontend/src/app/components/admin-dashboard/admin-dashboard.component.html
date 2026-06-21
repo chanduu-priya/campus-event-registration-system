@@ -1,0 +1,128 @@
+<h2 class="mb-4 text-secondary font-weight-bold">Organizer Dashboard</h2>
+
+<div class="alert alert-info" *ngIf="message">
+  {{message}}
+</div>
+
+<div class="card shadow-sm border-0 mb-5">
+
+  <div class="card-header bg-primary text-white border-0">
+    <h5 class="mb-0">Create New Event</h5>
+  </div>
+
+  <div class="card-body">
+
+    <form (ngSubmit)="createEvent()">
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Title</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="newEvent.title"
+            name="title"
+            required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Date</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="newEvent.date"
+            name="date"
+            required>
+        </div>
+
+        <div class="col-md-12 mb-3">
+          <label class="form-label">Description</label>
+          <textarea
+            class="form-control"
+            [(ngModel)]="newEvent.description"
+            name="description"></textarea>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Location</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="newEvent.location"
+            name="location">
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Category</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="newEvent.category"
+            name="category">
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Capacity</label>
+          <input
+            type="number"
+            class="form-control"
+            [(ngModel)]="newEvent.capacity"
+            name="capacity">
+        </div>
+
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        Create Event
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<h4 class="mb-3 text-secondary">Manage Events</h4>
+
+<div class="table-responsive bg-white rounded shadow-sm p-3">
+
+  <table class="table table-hover align-middle">
+
+    <thead class="table-light">
+      <tr>
+        <th>Title</th>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Capacity</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let event of events">
+
+        <td>{{event.title}}</td>
+
+        <td>{{event.date | date:'shortDate'}}</td>
+
+        <td>{{event.category}}</td>
+
+        <td>{{event.capacity}}</td>
+
+        <td>
+          <button
+            class="btn btn-sm btn-outline-danger"
+            (click)="deleteEvent(event.id)">
+            Delete
+          </button>
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

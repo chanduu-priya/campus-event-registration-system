@@ -1,0 +1,21 @@
+# Maven / Spring Boot
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Angular / Node
+node_modules/
+dist/
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
